@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Virtual Startup Founding Team</title>
+    <link rel="stylesheet" href="/static/styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="app-header">
+        <div class="workspace header-inner">
+          <div class="header-copy">
+            <p class="eyebrow">AI Agent Orchestration</p>
+            <h1>Virtual Startup Founding Team</h1>
+            <p class="subhead">Turn one rough startup idea into a reviewed business plan through CEO, CTO, CFO, and CMO collaboration.</p>
+          </div>
+          <div class="agent-badge-row" aria-label="Founding team agents">
+            <span class="agent-chip ceo" data-agent-chip="CEO"><strong>CEO</strong><small>Pending</small></span>
+            <span class="agent-chip cto" data-agent-chip="CTO"><strong>CTO</strong><small>Pending</small></span>
+            <span class="agent-chip cfo" data-agent-chip="CFO"><strong>CFO</strong><small>Pending</small></span>
+            <span class="agent-chip cmo" data-agent-chip="CMO"><strong>CMO</strong><small>Pending</small></span>
+          </div>
+        </div>
+      </header>
+
+      <section class="workspace app-content">
+        <form class="input-card" id="ideaForm">
+          <div class="section-heading compact-heading">
+            <div>
+              <p class="panel-kicker">Startup Input</p>
+              <h2>Startup Idea</h2>
+            </div>
+            <div class="run-state" id="runState" aria-live="polite">
+              <span class="status-dot" aria-hidden="true"></span>
+              <strong id="statusPill">Ready</strong>
+            </div>
+          </div>
+
+          <label class="sr-only" for="startupIdea">Startup idea</label>
+          <textarea id="startupIdea" rows="5">create gym business plan</textarea>
+
+          <div class="form-row">
+            <label class="revision-control" for="maxRevisions">
+              <span>Revision Limit</span>
+              <input id="maxRevisions" type="number" min="1" max="10" value="5">
+            </label>
+            <button id="runButton" type="submit">Run Founding Team</button>
+          </div>
+        </form>
+
+        <section class="running-panel hidden" id="runningPanel" aria-live="polite">
+          <div>
+            <p class="panel-kicker">Founding team is collaborating...</p>
+            <h2 id="runningCurrentAgent">Current Agent: Preparing</h2>
+          </div>
+          <div class="running-meta">
+            <span id="runningTurn">Turn: queued</span>
+            <span id="runningRevision">Revision: 0 / 5</span>
+          </div>
+        </section>
+
+        <section class="empty-state" id="emptyState">
+          <h2>No business plan yet.</h2>
+          <p>Enter a startup idea and run the founding team to see the agents collaborate.</p>
+        </section>
+
+        <section class="error-card hidden" id="errorCard">
+          <div>
+            <p class="panel-kicker">Agent run failed</p>
+            <h2>The founding team could not complete this run.</h2>
+            <p id="errorMessage"></p>
+          </div>
+          <button id="tryAgainButton" type="button">Try Again</button>
+        </section>
+
+        <section class="results hidden" id="results">
+          <section class="summary-strip" aria-label="Run summary">
+            <article>
+              <span>Final Status</span>
+              <strong id="statusMetric">Waiting</strong>
+            </article>
+            <article>
+              <span>Revisions</span>
+              <strong id="revisionCounter">0 / 5</strong>
+            </article>
+            <article>
+              <span>Agent Turns</span>
+              <strong id="turnCounter">0</strong>
+            </article>
+            <article class="recommendation-stat" id="recommendationCard">
+              <span>Recommendation</span>
+              <strong id="recommendationMetric">-</strong>
+            </article>
+          </section>
+
+          <section class="panel">
+            <div class="panel-header">
+              <div>
+                <p class="panel-kicker">Orchestration Flow</p>
+                <h2>Routing History</h2>
+              </div>
+            </div>
+            <div class="flow-list" id="routeList"></div>
+          </section>
+
+          <section class="panel final-panel">
+            <div class="panel-header">
+              <div>
+                <p class="panel-kicker">Board Output</p>
+                <h2>Business Plan</h2>
+              </div>
+            </div>
+            <div class="plan-board" id="finalPlan"></div>
+          </section>
+
+          <section class="panel">
+            <div class="panel-header">
+              <div>
+                <p class="panel-kicker">Live Review</p>
+                <h2>Agent Collaboration</h2>
+              </div>
+            </div>
+            <div class="timeline" id="timeline"></div>
+          </section>
+
+          <section class="panel">
+            <div class="panel-header">
+              <div>
+                <p class="panel-kicker">Shared Memory</p>
+                <h2>Current Agent State</h2>
+              </div>
+            </div>
+            <div class="state-list" id="stateList"></div>
+          </section>
+        </section>
+      </section>
+    </main>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>
