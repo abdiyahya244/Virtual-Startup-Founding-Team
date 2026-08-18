@@ -1,6 +1,6 @@
 # Virtual Startup Founding Team
 
-Virtual Startup Founding Team is a university project that demonstrates AI agent orchestration. The user enters one startup idea, then four Gemini-powered agents collaborate as a founding team:
+This project takes one startup idea and runs it through a virtual founding team made of four Gemini-powered agents:
 
 - CEO: strategy, coordination, and final business plan
 - CTO: MVP architecture and technical feasibility
@@ -61,7 +61,7 @@ Install dependencies:
 pip install -r requirements.txt
 ```
 
-Copy `.env.example` to `.env` and add your Gemini API key:
+Copy `.env.example` to `.env` and add a Gemini API key:
 
 ```env
 GEMINI_API_KEY=your_gemini_api_key_here
@@ -92,18 +92,11 @@ http://127.0.0.1:8000
 
 ## Tests
 
-The tests use mocked LLM responses and do not require an API key.
+The tests use mocked LLM responses, so they do not call Gemini.
 
 ```bash
 py -m unittest discover -s tests -v
 ```
-
-## Security
-
-- Keep the real Gemini API key only in `.env`.
-- `.env` is ignored by Git.
-- Commit `.env.example`, not `.env`.
-- Do not paste API keys into README files, tests, examples, or screenshots.
 
 ## Project Structure
 
